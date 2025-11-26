@@ -1,0 +1,16 @@
+@import "tailwindcss";
+.input { @apply w-full border border-slate-300 rounded px-3 py-2 focus:outline-blue-600; }
+
+extend: {
+  colors: {
+    primary: '#1491ea',
+    accent: '#64c8fa',
+    navy: '#29366f',
+    steel: '#6381a1',
+    night: '#3a4b9a',
+    softpink: '#eedbe1',
+  }
+}
+html, body { font-family: Inter, Segoe UI, Arial, sans-serif; }
+.input { @apply w-full border border-slate-300 rounded px-3 py-2 focus:outline-blue-600; }
+    .btn { @apply bg-blue-600 hover:bg-blue-700 rounded px-5 py-2 text-white font-semibold transition shadow }
