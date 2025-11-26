@@ -127,7 +127,7 @@ This project is licensed under the MIT License.
 
 ## Contact
 
-Created by [Your Name] – feel free to reach out!
+Created by [Piyush Yadav] – feel free to reach out!
 
-- Email: your.email@example.com  
-- GitHub: [https://github.com/yourusername](https://github.com/yourusername)
+- Email: piyush000y@gamil.com 
+- GitHub: https://github.com/Piyush-Yadav-000
