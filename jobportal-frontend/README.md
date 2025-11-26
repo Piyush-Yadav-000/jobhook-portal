@@ -1,73 +1,57 @@
-# React + TypeScript + Vite
+# Job Portal Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, full-stack Job Portal platform built with Spring Boot and React, designed to connect employers with job seekers efficiently and seamlessly.
 
-Currently, two official plugins are available:
+## Table of Contents
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- [Project Overview](#project-overview)  
+- [Features](#features)  
+- [Technology Stack](#technology-stack)  
+- [Architecture](#architecture)  
+- [Installation](#installation)  
+- [Usage](#usage)  
+- [API Documentation](#api-documentation)  
+- [Authentication & Authorization](#authentication--authorization)  
+- [Email Notifications](#email-notifications)  
+- [Contributing](#contributing)  
+- [License](#license)  
+- [Contact](#contact)  
 
-## React Compiler
+## Project Overview
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+This Job Portal provides employers with a comprehensive dashboard to post and manage job listings, while candidates can browse and apply for jobs. It supports real-time status updates of applications with email notifications.
 
-## Expanding the ESLint configuration
+The platform aims for a seamless user experience with a clean, responsive UI and robust backend APIs.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Features
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Employer registration, authentication, and OAuth2 login  
+- Employer dashboard for job posting, updating, and deleting  
+- Job seeker registration, login, and profile management  
+- Browse and search jobs with detailed descriptions  
+- Apply to jobs with resume uploads and cover letters  
+- Application status tracking with real-time updates  
+- Email notifications sent to candidates on status changes  
+- Secure authentication via JWT  
+- Responsive UI with progressive enhancement  
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Technology Stack
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- Backend: Java, Spring Boot, Spring Security, Spring Data JPA  
+- Frontend: React, Tailwind CSS, React Router  
+- Database: MySQL  
+- Authentication: JWT, OAuth2 (Google)  
+- Email Service: JavaMailSender with SMTP (e.g. Gmail)  
+- Deployment: Docker, Cloud-ready  
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Architecture
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+The backend exposes RESTful APIs secured with JWT tokens. The frontend is built as a single-page application interacting with the backend asynchronously.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Entities like Jobs, Applications, and Users are modeled in Spring JPA with relational mappings. Application status updates trigger asynchronous email notifications.
+
+## Installation
+
+### Backend
+
+1. Clone the repo:  
